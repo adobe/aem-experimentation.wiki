@@ -1,5 +1,3 @@
-# Campaigns
-
 With campaigns you can send out emails or social media posts that link back to your site and that will serve specific offers or versions of your content to the targeted audience.
 
 ## Set up

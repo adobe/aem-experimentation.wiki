@@ -1,5 +1,3 @@
-# Audiences
-
 With audiences you can serve different versions of your content to different group of users based on the information you can glean from there current session. For instance, you can optimize the experience for:
 - mobile vs. desktop
 - Chrome vs. Firefox
