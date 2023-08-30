@@ -1,0 +1,76 @@
+# Experiments
+
+With experiments (also called A/B tests) you can randomly serve different versions of your content to your end users to test out alternate experiences or validate conversion hypotheses. For instance you can:
+- compare how the wording in a hero black impacts the conversion on the call to action element
+- compare how 2 different implementations of a specific block impacts the overall performance, engagement and/or user conversion 
+
+## Set up
+
+The set up is pretty minimal. Once you've instrumented the experience decisioning plugin in your Franklin website, you are essentially good to go.
+
+Just keep in mind that if you want to only target specific audiences for that experiment, you'll also need to set up the [audiences](Audiences) accordingly for your project.
+
+### Custom options
+
+By default, the experiments feature looks at the `Experiment` metadata tags and `experiment` query parameter, but if this clashes with your existing codebase or doesn't feel intuitive to your authors, you can adjust this by passing new options to the plugin.
+
+For instance, here is an alternate configuration that would use `abtest` instead of `experiment`:
+```js
+const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
+await loadEager.call(/* plugin execution context */, {
+  experimentsMetaTag: 'abtest',
+  experimentsQueryParameter: 'abtest',
+});
+```
+
+## Authoring
+
+Once the above steps are done, your authors are ready to start using experiments for their experiences.
+This is done directly in the page metadata block:
+
+| Metadata            |                                                              |
+|---------------------|--------------------------------------------------------------|
+| Experiment          | Hero Test                                                    |
+| Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
+
+The page that is instrumented is called the `control`, and the content variations are `variants` or `challengers`.
+Variants are evenly split by default, so the above would give us:
+- 25% for the control (the page that has the metadata)
+- 25% for each of the 3 variants that are defined
+
+If you want to control the split ratio, you can use:
+
+| Metadata            |                                                              |
+|---------------------|--------------------------------------------------------------|
+| Experiment          | Hero Test                                                    |
+| Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
+| Experiment Split    |  10%, 20%, 30%                                               |
+
+This would give us the following split:
+- 10% on variant 1
+- 20% on variant 2
+- 30% on variant 3
+- 40% on the control  (i.e 100% - 10% - 20% - 30% = 40%)
+
+If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on mobile phone or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
+
+| Metadata            |                                                              |
+|---------------------|--------------------------------------------------------------|
+| Experiment          | Hero Test                                                    |
+| Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
+| Experiment Audience | mobile, iphone                                               |
+
+If any of the listed audiences is resolved, then the experiment will run and the matching content will be served.
+If you needed both audiences to be resolved, you'd define a new `mobile-iphone` audience in your project and use that in the metadata instead.
+
+### Simulation
+
+Once all of this is set up, authors will have access to an overlay on `localhost` and on the stage environments (i.e. `*.hlx.stage`) that lets them see what experiment and variants have been configured for the page and switch between each to visualize the content variations accordingly.
+
+![audience overlay](./images/experiments-overlay.png)
+
+The simulation capabilities leverage the `audience` query parameter that is appended to the URL and forcibly let you see the specific content variant.
+
+## Development
+
+To help developers in designing variants for each experiment, when an experiment is running on the page it will automatically add new CSS classes named `experiment-<name of the experiment>` and `variant-<name of the resolved variant>` to the `<body>` element, i.e. `experiment-hero variant-fullpage`.
