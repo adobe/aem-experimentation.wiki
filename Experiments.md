@@ -45,10 +45,20 @@ If you want to control the split ratio, you can use:
 | Experiment Split    |  10%, 20%, 30%                                               |
 
 This would give us the following split:
+
 - 10% on variant 1
 - 20% on variant 2
 - 30% on variant 3
 - 40% on the control  (i.e 100% - 10% - 20% - 30% = 40%)
+
+A `30%, 30%, 40%` split, would respectively give us:
+
+- 30% on variant 1
+- 30% on variant 2
+- 40% on variant 3
+- 0% on the control  (i.e 100% - 30% - 30% - 40% = 0%)
+
+which would essentially disable the control page.
 
 If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on mobile phone or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
