@@ -31,20 +31,20 @@ would essentially serve you the `xmas` variant of the experience.
 Once the above steps are done, your authors are ready to start using campaigns for their experiences.
 This is done directly in the page metadata block:
 
-| Metadata             |                                                                 |
-|----------------------|-----------------------------------------------------------------|
-| Campaign (xmas)      | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-xmas]()      |
-| Campaign (halloween) | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-halloween]() |
+| Metadata            |                                                                 |
+|---------------------|-----------------------------------------------------------------|
+| Campaign: Xmas      | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-xmas]()      |
+| Campaign: Halloween | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-halloween]() |
 
-The notation is pretty flexible and authors can also use `Campaign: xmas` or `Audience Halloween` if this is a preferred notation.
+The notation is pretty flexible and authors can also use `Campaign (Xmas)` or `Audience Halloween` if this is a preferred notation.
 
 If you wanted to additionally restrict the campaign to specific audiences, so that for instance your campaigns are only accessible on mobile phone or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
-| Metadata             |                                                                 |
-|----------------------|-----------------------------------------------------------------|
-| Campaign (xmas)      | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-xmas]()      |
-| Campaign (halloween) | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-halloween]() |
-| Campaign Audience    | mobile, iphone                                                  |
+| Metadata            |                                                                 |
+|---------------------|-----------------------------------------------------------------|
+| Campaign: Xmas      | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-xmas]()      |
+| Campaign: Halloween | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-halloween]() |
+| Campaign Audience   | mobile, iphone                                                  |
 
 If any of the listed audiences is resolved, then the campaign will run and the matching content will be served.
 If you needed both audiences to be resolved, you'd define a new `mobile-iphone` audience in your project and use that in the metadata instead.
