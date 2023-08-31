@@ -57,8 +57,8 @@ This is done directly in the page metadata block:
 
 | Metadata          |                                                               |
 |-------------------|---------------------------------------------------------------|
-| Audience: mobile  | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-mobile]()  |
-| Audience: desktop | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-desktop]() |
+| Audience: Mobile  | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-mobile]()  |
+| Audience: Desktop | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-desktop]() |
 
 The notation is pretty flexible and authors can also use `Audience (Mobile)` or `Audience Mobile` if this is a preferred notation.
 
