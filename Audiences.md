@@ -10,7 +10,7 @@ With audiences you can serve different versions of your content to different gro
 
 First, you need to define audiences for the project. This is done directly in the project codebase. Audiences are defined as a `Map` of audience names and boolean evaluating (async) functions that check whether the given audience is resolved in the current browsing session.
 
-You'd typically define the mapping in your Franklin's `scripts.js` as follows:
+You'd typically define the mapping in your AEM's `scripts.js` as follows:
 ```js
 const geoPromise = (async () => {
   const resp = await fetch(/* some geo service*/);
