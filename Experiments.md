@@ -1,5 +1,5 @@
 With experiments (also called A/B tests) you can randomly serve different versions of your content to your end users to test out alternate experiences or validate conversion hypotheses. For instance you can:
-- compare how the wording in a hero black impacts the conversion on the call to action element
+- compare how the wording in a hero block impacts the conversion on the call to action element
 - compare how 2 different implementations of a specific block impacts the overall performance, engagement and/or user conversion 
 
 ## Set up
