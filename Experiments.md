@@ -79,6 +79,14 @@ Once all of this is set up, authors will have access to an overlay on `localhost
 
 The simulation capabilities leverage the `audience` query parameter that is appended to the URL and forcibly let you see the specific content variant.
 
+### Inline Reporting
+
+AEM Experiments performance is automatically tracked via RUM data, and can be reported directly in the overlay pill UI. Since the RUM data is not public, you'll need to obtain a **doman key** from the Adobe Datadesk team and configure the pill accordingly for the data to show up.
+
+1. Ask the Adobe team to provide you with a domain key if you don't have one
+2. Click the ⚙️ icon in the pill header, and paste the provided domain key in the popup dialog
+  - alternatively, you can also just run `window.localStorage.setItem('aem-domainkey', <your domain key>)` in the JS console
+
 ## Development
 
 To help developers in designing variants for each experiment, when an experiment is running on the page it will automatically add new CSS classes named `experiment-<name of the experiment>` and `variant-<name of the resolved variant>` to the `<body>` element, i.e. `experiment-hero variant-fullpage`.
