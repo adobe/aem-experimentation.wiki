@@ -64,7 +64,7 @@ The notation is pretty flexible and authors can also use `Audience (Mobile)` or 
 
 ### Simulation
 
-Once all of this is set up, authors will have access to an overlay on `localhost` and on the stage environments (i.e. `*.hlx.stage`) that lets them see what audiences have been configured for the page and switch between each to visualize the content variations accordingly.
+Once all of this is set up, authors will have access to an overlay on `localhost` and on the stage environments (i.e. `*.hlx.page`) that lets them see what audiences have been configured for the page and switch between each to visualize the content variations accordingly.
 
 ![audience overlay](./images/audiences-overlay.png)
 
