@@ -36,7 +36,7 @@ This is done directly in the page metadata block:
 | Campaign: Xmas      | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-xmas]()      |
 | Campaign: Halloween | [https://{ref}--{repo}--{org}.hlx.page/my-page-for-halloween]() |
 
-The notation is pretty flexible and authors can also use `Campaign (Xmas)` or `Audience Halloween` if this is a preferred notation.
+The notation is pretty flexible and authors can also use `Campaign (Xmas)` or `Campaign Halloween` if this is a preferred notation.
 
 If you wanted to additionally restrict the campaign to specific audiences, so that for instance your campaigns are only accessible on mobile phone or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
