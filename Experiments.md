@@ -60,6 +60,15 @@ A `30%, 30%, 40%` split, would respectively give us:
 
 which would essentially disable the control page.
 
+Note that this assumes that you have different content for your variants. If you want to run a pure code-based A/B Test, this is also achievable via:
+
+| Metadata            |           |
+|---------------------|-----------|
+| Experiment          | Hero Test |
+| Experiment Variants | 2         |
+
+This will create just 2 variants, without touching the content, and you'll be able to target those based on the `experiment-hero-test` and `variant-control`/`variant-challenger-1`/`variant-challenger-2` CSS classes that will be set on the `<body>` element
+
 If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on mobile phone or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
 | Metadata            |                                                              |
