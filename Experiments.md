@@ -105,9 +105,9 @@ The simulation capabilities leverage the `audience` query parameter that is appe
 
 ### Inline Reporting
 
-AEM Experiments performance is automatically tracked via RUM data, and can be reported directly in the overlay pill UI. Since the RUM data is not public, you'll need to obtain a **doman key** from the Adobe Datadesk team and configure the pill accordingly for the data to show up.
+AEM Experiments performance is automatically tracked via RUM data, and can be reported directly in the overlay pill UI. Since the RUM data is not public, you'll need to obtain a **domain key** for your website and configure the pill accordingly for the data to show up.
 
-1. Ask the Adobe team to provide you with a domain key if you don't have one
+1. Generate a domain key for your site using https://aemcs-workspace.adobe.com/rum/generate-domain-key (make sure to use exactly the same domain name that you used in your project config for go-live)
 2. Click the ⚙️ icon in the pill header, and paste the provided domain key in the popup dialog
   - alternatively, you can also just run `window.localStorage.setItem('aem-domainkey', <your domain key>)` in the JS console
 
