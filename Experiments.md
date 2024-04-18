@@ -15,10 +15,10 @@ By default, the experiments feature looks at the `Experiment` metadata tags and 
 For instance, here is an alternate configuration that would use `abtest` instead of `experiment`:
 ```js
 const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
-await loadEager.call(/* plugin execution context */, {
+await loadEager(document, {
   experimentsMetaTag: 'abtest',
   experimentsQueryParameter: 'abtest',
-});
+}, /* plugin execution context */);
 ```
 
 ## Authoring
@@ -69,16 +69,16 @@ Note that this assumes that you have different content for your variants. If you
 
 This will create just 2 variants, without touching the content, and you'll be able to target those based on the `experiment-hero-test` and `variant-control`/`variant-challenger-1`/`variant-challenger-2` CSS classes that will be set on the `<body>` element
 
-If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on mobile phone or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
+If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on iPad or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
 | Metadata            |                                                              |
 |---------------------|--------------------------------------------------------------|
 | Experiment          | Hero Test                                                    |
 | Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
-| Experiment Audience | mobile, iphone                                               |
+| Experiment Audience | iPad, iPhone                                                 |
 
-If any of the listed audiences is resolved, then the experiment will run and the matching content will be served.
-If you needed both audiences to be resolved, you'd define a new `mobile-iphone` audience in your project and use that in the metadata instead.
+If any of the listed audiences is resolved, then the experiment will run and the matching content will be served. The list is essentially treated as an "or".
+If you needed both audiences to be resolved (i.e. treated as "and"), for say a "US" audience and the "iPad" audience, you'd define a new custom "us-ipad" audience in your project that checks for both conditions and use that in the metadata instead.
 
 You can also specify start and end dates, as well as toggle the experiment status.
 
@@ -93,7 +93,7 @@ You can also specify start and end dates, as well as toggle the experiment statu
 The status defaults to `Active`, and supports `Active`/`True`/`On` as well as `Inactive`/`False`/`Off`.
 Start and end dates are in the flexible JS [Date Time String Format](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date-time-string-format). If the start and/or end dates are specified, the experiment will not run if the user's time lies outside the given window.
 
-So you can both use generic dates, like `2024-01-31` or `2024/01/31`, and time specific dates like `2024-01-31T13:37` or `2024/01/31 1:37 pm`. You can even enforce a specific timezone so your experiment activates when, say, it's 2am GMT+1 by using `2024/1/31 2:00 pm GMT+1` or similar notations.
+So you can both use generic dates, like `2024-01-31` or `2024/01/31`, and time-specific dates like `2024-01-31T13:37` or `2024/01/31 1:37 pm`. You can even enforce a specific timezone so your experiment activates when, say, it's 2am GMT+1 by using `2024/1/31 2:00 pm GMT+1` or similar notations.
 
 ### Simulation
 
