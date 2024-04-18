@@ -13,10 +13,10 @@ By default, the campaigns feature looks at the `Campaign` metadata tags and `cam
 For instance, here is an alternate configuration that would use `sale` instead of `campaign`:
 ```js
 const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
-await loadEager.call(/* plugin execution context */, {
+await loadEager(document, {
   campaignsMetaTagPrefix: 'sale',
   campaignsQueryParameter: 'sale',
-});
+}, /* plugin execution context */);
 ```
 
 :mega: The campaign feature also supports the industry-standard Urchin Tracking Module (UTM) `utm_campaign` as query parameter. There is nothing special you need to do to get this working and it will be seamlessly handled the same way as the `campaignsQueryParameter`. This means that both:
