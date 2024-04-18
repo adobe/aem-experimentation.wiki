@@ -33,7 +33,7 @@ The audiences for the project then need to be passed to the plugin initializatio
 
 ```js
 const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
-await loadEager.call(/* plugin execution context */, { audiences: AUDIENCES });
+await loadEager(document, { audiences: AUDIENCES }, /* plugin execution context */);
 ```
 
 ### Custom options
@@ -43,11 +43,11 @@ By default, the audience feature looks at the `Audience` metadata tags and `audi
 For instance, here is an alternate configuration that would use `segment` instead of `audience`:
 ```js
 const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
-await loadEager.call(/* plugin execution context */, {
+await loadEager(document, {
   audiences: AUDIENCES,
   audiencesMetaTagPrefix: 'segment',
   audiencesQueryParameter: 'segment',
-});
+}, /* plugin execution context */);
 ```
 
 ## Authoring
