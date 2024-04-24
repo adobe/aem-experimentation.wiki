@@ -49,7 +49,7 @@ If you wanted to additionally restrict the campaign to specific audiences, so th
 If any of the listed audiences is resolved, then the campaign will run and the matching content will be served.
 If you needed both audiences to be resolved, you'd define a new `mobile-iphone` audience in your project and use that in the metadata instead.
 
-### Supporting multiple experiments on the same page
+### Supporting multiple campaigns on the same page
 
 You can have several experiments on the same page by annotating the Section Metadata instead of the Page Metadata, and then manage fragments that will replace the the section content accordingly.
 
@@ -58,6 +58,8 @@ You can have several experiments on the same page by annotating the Section Meta
 Once all of this is set up, authors will have access to an overlay on `localhost` and on the stage environments (i.e. `*.hlx.stage`) that lets them see what campaigns have been configured for the page and switch between each to visualize the content variations accordingly.
 
 ![audience overlay](./images/campaigns-overlay.png)
+
+You can also manually set query parameters overrides for every property if needed.
 
 ## Development
 
