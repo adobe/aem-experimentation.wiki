@@ -4,7 +4,7 @@ With experiments (also called A/B tests) you can randomly serve different versio
 
 ## Set up
 
-The set up is pretty minimal. Once you've instrumented the experience decisioning plugin in your AEM website, you are essentially good to go.
+The set up is pretty minimal. Once you've instrumented the experimentation plugin in your AEM website, you are essentially good to go.
 
 Just keep in mind that if you want to only target specific audiences for that experiment, you'll also need to set up the [audiences](Audiences) accordingly for your project.
 
@@ -14,7 +14,7 @@ By default, the experiments feature looks at the `Experiment` metadata tags and 
 
 For instance, here is an alternate configuration that would use `abtest` instead of `experiment`:
 ```js
-const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
+const { loadEager } = await import('../plugins/experimentation/src/index.js');
 await loadEager(document, {
   experimentsMetaTag: 'abtest',
   experimentsQueryParameter: 'abtest',
