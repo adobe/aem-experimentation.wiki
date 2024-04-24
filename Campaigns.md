@@ -2,7 +2,7 @@ With campaigns you can send out emails or social media posts that link back to y
 
 ## Set up
 
-The set up is pretty minimal. Once you've instrumented the experience decisioning plugin in your AEM website, you are essentially good to go.
+The set up is pretty minimal. Once you've instrumented the experimentation plugin in your AEM website, you are essentially good to go.
 
 Just keep in mind that if you want to only target specific audiences for that campaign, you'll also need to set up the [audiences](Audiences) accordingly for your project.
 
@@ -12,7 +12,7 @@ By default, the campaigns feature looks at the `Campaign` metadata tags and `cam
 
 For instance, here is an alternate configuration that would use `sale` instead of `campaign`:
 ```js
-const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
+const { loadEager } = await import('../plugins/experimentation/src/index.js');
 await loadEager(document, {
   campaignsMetaTagPrefix: 'sale',
   campaignsQueryParameter: 'sale',
