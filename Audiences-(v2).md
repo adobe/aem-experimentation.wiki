@@ -64,7 +64,7 @@ This is done directly in the page metadata block:
 
 The notation is pretty flexible and authors can also use `Audience (Mobile)` or `Audience Mobile` if this is a preferred notation.
 
-### Supporting multiple experiments on the same page
+### Supporting multiple audiences on the same page
 
 You can have several experiments on the same page by annotating the Section Metadata instead of the Page Metadata, and then manage fragments that will replace the the section content accordingly.
 
@@ -75,6 +75,8 @@ Once all of this is set up, authors will have access to an overlay on `localhost
 ![audience overlay](./images/audiences-overlay.png)
 
 The simulation capabilities leverage the `audience` query parameter that is appended to the URL and forcibly let you see the specific content variant.
+
+You can also manually set query parameters overrides for every property if needed.
 
 ## Development
 
