@@ -23,6 +23,10 @@ await loadEager(document, {
 });
 ```
 
+### Tracking custom conversion events
+
+By default, the engine will consider any `click` a conversion. If you want to be more granular in your tests, the plugin integrates with the https://github.com/adobe/aem-rum-conversion plugin as well and will automatically detect its `Conversion Name` property (for both page level and section level metadata).
+
 ## Authoring
 
 Once the above steps are done, your authors are ready to start using experiments for their experiences.
