@@ -109,6 +109,8 @@ Once all of this is set up, authors will have access to an overlay on `localhost
 
 The simulation capabilities leverage the `audience` query parameter that is appended to the URL and forcibly let you see the specific content variant.
 
+You can also manually set query parameters overrides for every property if needed.
+
 ### Inline Reporting
 
 AEM Experiments performance is automatically tracked via RUM data, and can be reported directly in the overlay pill UI. Since the RUM data is not public, you'll need to obtain a **domain key** for your website and configure the pill accordingly for the data to show up.
