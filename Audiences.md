@@ -1,9 +1,9 @@
-With audiences you can serve different versions of your content to different group of users based on the information you can glean from there current session. For instance, you can optimize the experience for:
+With audiences you can serve different versions of your content to different groups of users based on the information you can glean from there current session. For instance, you can optimize the experience for:
 - mobile vs. desktop
 - Chrome vs. Firefox
 - 1st vs. returning visitor
 - fast vs slow connections
-- different goegraphies
+- different ge0graphies
 - etc.
 
 ## Set up
