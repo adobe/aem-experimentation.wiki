@@ -1,3 +1,5 @@
+:warning: This page only applies to the https://github.com/adobe/aem-experimentation/tree/v2 branch of the project which is still WIP.
+
 With experiments (also called A/B tests) you can randomly serve different versions of your content to your end users to test out alternate experiences or validate conversion hypotheses. For instance, you can:
 - compare how the wording in a hero block impacts the conversion on the call-to-action element
 - compare how 2 different implementations of a specific block impact the overall performance, engagement and/or user conversion 
