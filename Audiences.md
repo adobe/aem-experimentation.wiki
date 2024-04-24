@@ -32,17 +32,17 @@ As you can see in the example above, functions need to return a boolean value. I
 The audiences for the project then need to be passed to the plugin initialization as follows:
 
 ```js
-const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
+const { loadEager } = await import('../plugins/experimentation/src/index.js');
 await loadEager(document, { audiences: AUDIENCES }, /* plugin execution context */);
 ```
 
 ### Custom options
 
-By default, the audience feature looks at the `Audience` metadata tags and `audience` query parameter, but if this clashes with your existing codebase or doesn't feel intuitive to your authors, you can adjust this by passing new options to the plugin.
+By default, the audience feature looks at the `Audience` metadata tags and `audience` query parameters, but if this clashes with your existing codebase or doesn't feel intuitive to your authors, you can adjust this by passing new options to the plugin.
 
 For instance, here is an alternate configuration that would use `segment` instead of `audience`:
 ```js
-const { loadEager } = await import('../plugins/experience-decisioning/src/index.js');
+const { loadEager } = await import('../plugins/experimentation/src/index.js');
 await loadEager(document, {
   audiences: AUDIENCES,
   audiencesMetaTagPrefix: 'segment',
