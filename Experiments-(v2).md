@@ -18,7 +18,7 @@ For instance, here is an alternate configuration that would use `abtest` instead
 ```js
 const { loadEager } = await import('../plugins/experimentation/src/index.js');
 await loadEager(document, {
-  experimentsMetaTag: 'abtest',
+  experimentsMetaTagPrefix: 'abtest',
   experimentsQueryParameter: 'abtest',
 });
 ```
