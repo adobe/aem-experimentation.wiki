@@ -48,7 +48,7 @@ If you want to control the split ratio, you can use:
 |---------------------|--------------------------------------------------------------|
 | Experiment          | Hero Test                                                    |
 | Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
-| Experiment Split    |  10%, 20%, 30%                                               |
+| Experiment Split    |  10, 20, 30                                                  |
 
 This would give us the following split:
 
@@ -57,7 +57,7 @@ This would give us the following split:
 - 30% on variant 3
 - 40% on the control  (i.e 100% - 10% - 20% - 30% = 40%)
 
-A `30%, 30%, 40%` split, would respectively give us:
+A `30, 30, 40` split, would respectively give us:
 
 - 30% on variant 1
 - 30% on variant 2
@@ -66,14 +66,18 @@ A `30%, 30%, 40%` split, would respectively give us:
 
 which would essentially disable the control page.
 
-Note that this assumes that you have different content for your variants. If you want to run a pure code-based A/B Test, this is also achievable via:
+If you need to be really granular, decimal numbers are also supported, like `33.34, 33.33, 33.33`.
+
+#### Code-level experiments
+
+Note that the above assumes you have different content variants to serve, but if you want to run a pure code-based A/B Test, this is also achievable via:
 
 | Metadata            |           |
 |---------------------|-----------|
 | Experiment          | Hero Test |
 | Experiment Variants | 2         |
 
-This will create just 2 variants, without touching the content, and you'll be able to target those based on the `experiment-hero-test` and `variant-control`/`variant-challenger-1`/`variant-challenger-2` CSS classes that will be set on the `<body>` element
+This will create just 2 variants, without touching the content, and you'll be able to target those based on the `experiment-hero-test` and `variant-control`/`variant-challenger-1`/`variant-challenger-2` CSS classes that will be set on the `<body>` element.
 
 If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on iPad or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
