@@ -117,7 +117,6 @@ Section-level experiments are authored essentially the same way that page-level 
 | Experiment          | Hero Test                                                    |
 | Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
 
-
 ### Fragment-level experiments
 
 Fragment-level experiments are handled differently than page and section-level experiments. You can essentially have as many you want and they can target any CSS selector. Whenever the desired CSS `selector` is resolved in the DOM tree (i.e. whenever the element is added to the page), the experiment will be run. For AEM, this typically happens even before the `decorate` method from the block's JS file is run.
@@ -137,6 +136,8 @@ The spreadsheet then needs to be defined as follows:
 | /my-page/ | Hero Test  | Challenger 3 | .hero    | /fragments/my-page-hero-variant-3 |
 
 Like with regular experiments, you can also define the `Split`, `Start Date`, `End Date`, etc.
+
+The same spreadsheet can also contain the configuration for several pages at once. The engine will filter out the entries in the spreadsheet that match the current page
 
 ### Simulation
 
