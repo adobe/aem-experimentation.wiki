@@ -59,7 +59,7 @@ Once the above steps are done, your authors are ready to start using audiences f
 ### Page-level audiences
 
 Each Page can have several page-level audiences defined in the page metadata.
-The experiment is set up directly in the page metadata block as follows:
+The audiences are set up directly in the page metadata block as follows:
 
 | Metadata          |                                                               |
 |-------------------|---------------------------------------------------------------|
