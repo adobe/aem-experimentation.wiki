@@ -70,7 +70,7 @@ The notation is pretty flexible and authors can also use `Audience (Mobile)` or 
 
 ### Section-level audiences
 
-Each section in a page can also run any number of audiences. Section-level audiences are run after the page-level audiences have run, i.e. after the variants have been processed and their markup was pulled into the main page, so the section-level audiences that will run are dictated by the document from the selected audience, and not necessarily just the main page.
+Each section in a page can also run any number of audiences. Section-level audiences are run after the page-level audiences have run, i.e. after the variants have been processed and their markup was pulled into the main page, so the section-level audiences that will run are dictated by the document from the current page-level experiment/audience/campaign, and not necessarily just the main page.
 
 Section-level audiences are authored essentially the same way that page-level audiences are, but leverage the `Section Metadata` block instead:
 
