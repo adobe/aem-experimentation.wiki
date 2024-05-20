@@ -96,11 +96,7 @@ The spreadsheet then needs to be defined as follows:
 | /my-page/ | Mobile   | .hero    | /fragments/my-page-hero-mobile  |
 | /my-page/ | Desktop  | .hero    | /fragments/my-page-hero-desktop |
 
-The same spreadsheet can also contain the configuration for several pages at once. The engine will filter out the entries in the spreadsheet that match the current page
-
-### Supporting multiple audiences on the same page
-
-You can have several experiments on the same page by annotating the Section Metadata instead of the Page Metadata, and then manage fragments that will replace the the section content accordingly.
+The same spreadsheet can also contain the configuration for several pages at once. The engine will filter out the entries in the spreadsheet that match the current page.
 
 ### Simulation
 
