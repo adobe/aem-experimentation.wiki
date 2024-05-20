@@ -29,18 +29,12 @@ By default, the engine will consider any `click` a conversion. If you want to be
 
 ## Authoring
 
+Once the above steps are done, your authors are ready to start using experiments for their experiences.
 
 ### Page-level experiments
 
 Each Page can have 1 page-level experiment that is controlled via the page metadata.
-
-### Section-level experiments
-
-
-
-### Fragment-level experiments
-
-This is done directly in the page metadata block:
+The experiment is set up directly in in the page metadata block as follows:
 
 | Metadata            |                                                              |
 |---------------------|--------------------------------------------------------------|
@@ -111,9 +105,38 @@ Start and end dates are in the flexible JS [Date Time String Format](https://tc3
 
 So you can both use generic dates, like `2024-01-31` or `2024/01/31`, and time-specific dates like `2024-01-31T13:37` or `2024/01/31 1:37 pm`. You can even enforce a specific timezone so your experiment activates when, say, it's 2am GMT+1 by using `2024/1/31 2:00 pm GMT+1` or similar notations.
 
-### Supporting multiple experiments on the same page
+### Section-level experiments
 
-You can have several experiments on the same page by annotating the `Section Metadata` instead of the `Page Metadata`, and then manage fragments that will replace the the section content accordingly.
+Each section in a page can also run 1 experiment, so you can have as many section-level experiments as you have sections.
+Section-level experiments are run after the page-level experiment has run, i.e. after it has processed the variant, so the section-level experiments that will run are dictated by the document from the selected variant, and not necessarily just the control page.
+
+Section-level experiments are authored essentially the same way that page-level experiments are, but leverage the `Section Metadata` block instead:
+
+| Section Metadata    |                                                              |
+|---------------------|--------------------------------------------------------------|
+| Experiment          | Hero Test                                                    |
+| Experiment Variants | [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-1](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-2](), [https://{ref}--{repo}--{org}.hlx.page/my-page-variant-3]() |
+
+
+### Fragment-level experiments
+
+Fragment-level experiments are handled differently than page and section-level experiments. You can essentially have as many you want and they can target any CSS selector. Whenever the desired CSS `selector` is resolved in the DOM tree (i.e. whenever the element is added to the page), the experiment will be run. For AEM, this typically happens even before the `decorate` method from the block's JS file is run.
+
+Fragment-level experiments are also authored differently than page and section-level experiments. First, you need to specify a new metadata entry:
+
+| Metadata            |                                                                               |
+|---------------------|-------------------------------------------------------------------------------|
+| Experiment Manifest | [https://{ref}--{repo}--{org}.hlx.page/my-experiments.json?sheet=hero-test]() |
+
+The spreadsheet then needs to be defined as follows:
+
+| Page      | Experiment | Variant      | Selector | Url                               |
+|-----------|------------|--------------|----------|-----------------------------------|
+| /my-page/ | Hero Test  | Challenger 1 | .hero    | /fragments/my-page-hero-variant-1 |
+| /my-page/ | Hero Test  | Challenger 2 | .hero    | /fragments/my-page-hero-variant-2 |
+| /my-page/ | Hero Test  | Challenger 3 | .hero    | /fragments/my-page-hero-variant-3 |
+
+Like with regular experiments, you can also define the `Split`, `Start Date`, `End Date`, etc.
 
 ### Simulation
 
