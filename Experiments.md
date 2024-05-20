@@ -79,6 +79,9 @@ Note that the above assumes you have different content variants to serve, but if
 
 This will create just 2 variants, without touching the content, and you'll be able to target those based on the `experiment-hero-test` and `variant-control`/`variant-challenger-1`/`variant-challenger-2` CSS classes that will be set on the `<body>` element.
 
+
+#### Audience-based experiments
+
 If you wanted to additionally restrict the experiments to specific audiences, so that for instance your experiment is only run on iPad or on iPhone, you'd leverage the [audiences](Audiences) feature and use the following metadata:
 
 | Metadata            |                                                              |
@@ -89,6 +92,8 @@ If you wanted to additionally restrict the experiments to specific audiences, so
 
 If any of the listed audiences is resolved, then the experiment will run and the matching content will be served. The list is essentially treated as an "or".
 If you needed both audiences to be resolved (i.e. treated as "and"), for say a "US" audience and the "iPad" audience, you'd define a new custom "us-ipad" audience in your project that checks for both conditions and use that in the metadata instead.
+
+#### Time bound experiments
 
 You can also specify start and end dates, as well as toggle the experiment status.
 
