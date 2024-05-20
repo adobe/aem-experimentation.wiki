@@ -29,7 +29,17 @@ By default, the engine will consider any `click` a conversion. If you want to be
 
 ## Authoring
 
-Once the above steps are done, your authors are ready to start using experiments for their experiences.
+
+### Page-level experiments
+
+Each Page can have 1 page-level experiment that is controlled via the page metadata.
+
+### Section-level experiments
+
+
+
+### Fragment-level experiments
+
 This is done directly in the page metadata block:
 
 | Metadata            |                                                              |
