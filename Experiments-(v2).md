@@ -108,7 +108,7 @@ So you can both use generic dates, like `2024-01-31` or `2024/01/31`, and time-s
 ### Section-level experiments
 
 Each section in a page can also run 1 experiment, so you can have as many section-level experiments as you have sections.
-Section-level experiments are run after the page-level experiment has run, i.e. after it has processed the variant, so the section-level experiments that will run are dictated by the document from the selected variant, and not necessarily just the control page.
+Section-level experiments are run after the page-level experiment has run, i.e. after the variant has been processed and its markup pulled into the main page, so the section-level experiments that will run are dictated by the document from the selected variant, and not necessarily just the control page.
 
 Section-level experiments are authored essentially the same way that page-level experiments are, but leverage the `Section Metadata` block instead:
 
